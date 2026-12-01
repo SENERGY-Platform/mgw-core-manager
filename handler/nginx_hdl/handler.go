@@ -365,10 +365,14 @@ func getEndpoint(s string, templates map[int]string) (endpoint, error) {
 }
 
 func newDirective(name string, parameters, comment []string, block config.IBlock) *config.Directive {
+	params := make([]config.Parameter, 0, len(parameters))
+	for _, p := range parameters {
+		params = append(params, config.Parameter{Value: p})
+	}
 	return &config.Directive{
 		Block:      block,
 		Name:       name,
-		Parameters: parameters,
+		Parameters: params,
 		Comment:    comment,
 	}
 }
