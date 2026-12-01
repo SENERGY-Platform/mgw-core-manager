@@ -27,6 +27,6 @@ jobs:
       - name: Archive Linux
         run: tar -czvf mgw_core_manager_${{ github.ref_name }}_linux.tar.gz LICENSE README.md -C linux_build amd64 arm arm64
       - name: Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: mgw_core_manager_${{ github.ref_name }}_linux.tar.gz
